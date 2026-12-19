@@ -1,0 +1,101 @@
+<Window x:Class="MSPTasks.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Практичні завдання — клас Task" Height="760" Width="1040"
+        MinHeight="620" MinWidth="820" WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,18">
+            <TextBlock Text="Паралельне програмування: клас Task" FontSize="26" FontWeight="SemiBold" />
+            <TextBlock Text="Практичні завдання 1–5 · результати обчислень показуються у відповідних вкладках"
+                       Margin="0,6,0,0" Foreground="#667085" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1" FontSize="14">
+            <TabItem Header="1 · Запуск задач">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Отримати поточну дату й час трьома способами запуску Task."
+                               Foreground="#475467" Margin="0,0,0,14" />
+                    <WrapPanel Grid.Row="1" Margin="0,0,0,14">
+                        <Button Content="Task.Start()" Click="StartTaskButton_Click" Padding="16,9" Margin="0,0,10,0" />
+                        <Button Content="Task.Factory.StartNew()" Click="FactoryTaskButton_Click" Padding="16,9" Margin="0,0,10,0" />
+                        <Button Content="Task.Run()" Click="RunTaskButton_Click" Padding="16,9" />
+                    </WrapPanel>
+                    <DataGrid x:Name="TimeResultsGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" RowHeight="36" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Спосіб запуску" Binding="{Binding Method}" Width="240" />
+                            <DataGridTextColumn Header="Поточна дата й час" Binding="{Binding Value}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="2 · Прості числа">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="Завдання знаходить прості числа від 0 до 1000. Основний потік очікує завершення Task."
+                               TextWrapping="Wrap" Foreground="#475467" Margin="0,0,0,14" />
+                    <Button Grid.Row="1" Content="Знайти прості числа" Click="PrimesButton_Click" Padding="16,9"
+                            HorizontalAlignment="Left" Margin="0,0,0,14" />
+                    <TextBox x:Name="PrimesOutput" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="12" FontSize="15" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="3 · Межі та кількість">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="Передайте задачі межі пошуку простих чисел. Після завершення буде показано їхню кількість."
+                               TextWrapping="Wrap" Foreground="#475467" Margin="0,0,0,14" />
+                    <WrapPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,0,0,14">
+                        <TextBlock Text="Від:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox x:Name="PrimeStartBox" Text="0" Width="100" Padding="8,6" Margin="0,0,14,0" />
+                        <TextBlock Text="До:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox x:Name="PrimeEndBox" Text="1000" Width="100" Padding="8,6" Margin="0,0,14,0" />
+                        <Button Content="Обчислити" Click="BoundedPrimesButton_Click" Padding="16,8" />
+                    </WrapPanel>
+                    <TextBox x:Name="BoundedPrimesOutput" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="12" FontSize="15" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="4 · Статистика масиву">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="Масив розділяйте комами, пробілами або крапками з комою. Чотири Task паралельно обчислять мінімум, максимум, середнє та суму."
+                               TextWrapping="Wrap" Foreground="#475467" Margin="0,0,0,14" />
+                    <Grid Grid.Row="1" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBox x:Name="StatisticsArrayBox" Text="12, 5, 8, 21, 3, 14, 8" Padding="10,8" VerticalContentAlignment="Center" />
+                        <Button Grid.Column="1" Content="Обчислити" Click="StatisticsButton_Click" Padding="18,8" Margin="10,0,0,0" />
+                    </Grid>
+                    <TextBox x:Name="StatisticsOutput" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="12" FontSize="15" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="5 · Continuation tasks">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="Послідовний ланцюжок задач: видалення дублікатів → сортування → бінарний пошук."
+                               TextWrapping="Wrap" Foreground="#475467" Margin="0,0,0,14" />
+                    <Grid Grid.Row="1" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="170" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBox x:Name="ContinuationArrayBox" Text="9, 3, 7, 3, 1, 9, 5" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,10,0" />
+                        <TextBox x:Name="SearchValueBox" Grid.Column="1" Text="7" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,10,0" ToolTip="Значення для пошуку" />
+                        <Button Grid.Column="2" Content="Виконати ланцюжок" Click="ContinuationButton_Click" Padding="18,8" />
+                    </Grid>
+                    <TextBox x:Name="ContinuationOutput" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="12" FontSize="15" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
